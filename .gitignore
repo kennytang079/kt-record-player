@@ -1,0 +1,7 @@
+.vercel
+.env*
+.spotify-client-id
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store

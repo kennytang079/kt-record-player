@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f5f3ef">
+  <title>Record player · Music App</title>
+  <link rel="stylesheet" href="/player.css">
+  <script src="/player.js" defer></script>
+</head>
+<body>
+  <button id="open-search" class="open-search" type="button" aria-haspopup="dialog" hidden>
+    <span class="search-icon" aria-hidden="true"></span>Search
+  </button>
+  <main class="player-layout">
+    <h1 class="visually-hidden">Record player</h1>
+    <section class="player-details" aria-label="Spotify playback">
+      <button id="album-stack" class="album-cover" type="button" aria-label="Browse recent album covers"
+              aria-haspopup="dialog" hidden>
+        <span class="album-layer album-layer-back" aria-hidden="true" hidden><img id="cover-back" alt="" hidden></span>
+        <span class="album-layer album-layer-middle" aria-hidden="true" hidden><img id="cover-middle" alt="" hidden></span>
+        <span class="album-layer album-layer-front"><img id="cover" alt="Current album cover" hidden></span>
+      </button>
+      <div class="track-info">
+        <h2 id="title">Ready to listen</h2>
+        <p id="artist" hidden></p>
+        <p id="error" class="error" role="alert" hidden></p>
+        <a id="connect" class="connect-button" href="/connect">Connect Spotify <span aria-hidden="true">↗</span></a>
+        <button id="local-output" class="connect-button" type="button" hidden>Play here</button>
+      </div>
+    </section>
+
+    <section class="turntable" id="turntable" aria-label="Turntable">
+      <div id="record" class="record" role="slider" tabindex="-1" aria-label="Track position"
+           aria-description="Turn the record counterclockwise to seek forward or clockwise to rewind. The arrow keys also seek."
+           aria-valuemin="0" aria-valuemax="0" aria-valuenow="0" aria-disabled="true">
+        <div id="vinyl" class="vinyl" aria-hidden="true"></div>
+        <div class="vinyl-gloss" aria-hidden="true"></div>
+        <div class="record-label" aria-hidden="true"></div>
+      </div>
+      <div class="arm-base" aria-hidden="true"></div>
+      <button id="stylus" class="stylus" type="button" aria-label="Play with stylus"
+              aria-description="Drag left for the previous track or right for the next. The left and right arrow keys also skip tracks."
+              aria-keyshortcuts="ArrowLeft ArrowRight" disabled>
+        <span class="counterweight" aria-hidden="true"></span>
+        <span class="arm-shaft" aria-hidden="true"></span>
+        <span class="cartridge" aria-hidden="true"></span>
+      </button>
+      <button id="record-times" class="record-times" type="button" aria-label="Show track times"
+              aria-controls="seek-scrubber" aria-expanded="false" disabled></button>
+    </section>
+  </main>
+  <div class="seek-scrubber" id="seek-scrubber" hidden>
+    <span class="seek-time" id="seek-elapsed">0:00</span>
+    <progress id="seek-progress" value="0" aria-label="Playback position"></progress>
+    <button class="seek-time" id="seek-duration" type="button" aria-label="Show time remaining">0:00</button>
+  </div>
+  <dialog class="song-search" id="song-search" aria-labelledby="search-title">
+    <div class="search-panel">
+      <div class="dialog-header">
+        <h2 id="search-title">Search songs</h2>
+        <button id="close-search" class="dialog-close" type="button" aria-label="Close search">×</button>
+      </div>
+      <form id="search-form" class="search-form" role="search" autocomplete="off">
+        <label class="visually-hidden" for="search-query">Song or artist</label>
+        <input id="search-query" type="search" name="spotify-song-query" placeholder="Song or artist"
+               autocomplete="off" enterkeyhint="search" maxlength="250" required autofocus>
+        <button class="search-submit" type="submit">Search</button>
+      </form>
+      <div class="search-content">
+        <p id="search-status" class="search-status" role="status" hidden></p>
+        <ul class="search-results" id="search-results" aria-label="Song results"></ul>
+        <section id="recent-searches" class="recent-searches" aria-labelledby="recent-searches-title" hidden>
+          <h3 id="recent-searches-title">Recent searches</h3>
+          <ul id="search-history"></ul>
+        </section>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="album-gallery" id="album-gallery" aria-labelledby="album-gallery-title">
+    <div class="search-panel">
+      <div class="dialog-header">
+        <h2 id="album-gallery-title">Recently played</h2>
+        <button id="close-albums" class="dialog-close" type="button" aria-label="Close recent covers" autofocus>×</button>
+      </div>
+      <button id="album-history" class="album-gallery-stack" type="button"
+              aria-label="Play front cover" aria-description="Drag up or down, scroll, or use the up and down arrow keys to browse covers."></button>
+      <div class="album-gallery-caption" aria-live="polite">
+        <a class="album-card-title" id="album-card-title" target="_blank" rel="noopener"></a>
+        <p class="album-card-artist" id="album-card-artist"></p>
+      </div>
+      <p id="album-status" class="search-status" role="status" hidden></p>
+    </div>
+  </dialog>
+  <template id="search-result">
+    <li class="search-result">
+      <button class="search-result-play" type="button">
+        <span class="result-artwork" aria-hidden="true"><img alt="" width="44" height="44" hidden></span>
+        <span class="result-details">
+          <span class="result-title"></span>
+          <span class="result-artist"></span>
+        </span>
+        <span class="result-play-icon" aria-hidden="true"></span>
+      </button>
+      <a class="search-result-link" target="_blank" rel="noopener" hidden>↗</a>
+    </li>
+  </template>
+  <template id="album-card">
+    <span class="album-layer" aria-hidden="true"><img alt="" hidden></span>
+  </template>
+</body>
+</html>
